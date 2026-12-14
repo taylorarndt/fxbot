@@ -232,7 +232,7 @@ export function PluginDialog({
           <div className="border-t pt-3">
             <Button onClick={add} disabled={busy || page.unfit || page.needs.some((need) => !need.added && !need.optional)}>
               {busy && <LoaderCircleIcon className="animate-spin" />}
-              Add {page.name}
+              {request ? "Approve and install" : "Add"} {page.name}
             </Button>
           </div>
         )}

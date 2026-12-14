@@ -539,6 +539,7 @@ function RoomScreen({ params }) {
         </div>
       </main>
       <div className="mx-auto w-full max-w-3xl px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        {room && ui.PluginRequests && <ui.PluginRequests profiles={members} refresh={state.messages.at(-1)?.id ?? 0} />}
         {/* A place above the box for plugins that need chat rooms, such as phone's call bar. */}
         {Slot && room && (
           <div className="grid gap-2 pb-2 empty:hidden">

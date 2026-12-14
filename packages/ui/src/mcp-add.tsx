@@ -296,7 +296,7 @@ export function EntryDialog({ card, request, onAdded, onClose }: { request?: str
           <div className="border-t pt-3">
             <Button onClick={add} disabled={busy}>
               {busy && <LoaderCircleIcon className="animate-spin" />}
-              Add {info.title}
+              {request ? "Approve and install" : "Add"} {info.title}
             </Button>
           </div>
         )}

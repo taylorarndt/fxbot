@@ -1,3 +1,4 @@
+import { PluginRequests } from "./plugin-requests.tsx";
 import * as React from "react";
 import * as jsxRuntime from "react/jsx-runtime";
 import { Component, createContext, lazy, Suspense, useContext, useMemo, useSyncExternalStore, type ComponentProps, type ComponentType, type ReactNode } from "react";
@@ -119,6 +120,7 @@ const ui = (pm: Kit | null) => ({
   ...switches,
   ...textarea,
   Streamdown: Markdown,
+  PluginRequests,
   Header,
   Blob,
   PluginIcon,

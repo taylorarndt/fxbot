@@ -50,7 +50,7 @@ export function pluginTools(registry: Pick<ReturnType<typeof createRegistry>, "s
   };
   const install: FxAgentTool = {
     name: "install_plugin",
-    description: "Start installing one vetted plugin by id from search_plugins, only when asked. Tell the owner to review it in fxbot under Plugins. Pending is not installed. Check search_plugins after approval. Never request passwords or tokens.",
+    description: "Start installing one vetted plugin by id from search_plugins, only when asked. Tell the owner to choose Review and install in chat, or open Plugins. Pending is not installed. Check search_plugins after approval. Never request passwords or tokens.",
     inputSchema: { type: "object", properties: { id: { type: "string", maxLength: 256 } }, required: ["id"], additionalProperties: false },
     idempotent: false,
     async execute(input: { id?: unknown }, call) {
@@ -67,7 +67,7 @@ export function pluginTools(registry: Pick<ReturnType<typeof createRegistry>, "s
         const request = randomUUID();
         pending.set(request, { id: request, bot, card: structuredClone(card), expires: Date.now() + 30 * 60_000 });
       }
-      return "Pending owner approval for up to 30 minutes. Open Plugins in fxbot and review the request. Adding a plugin applies to all bots by default.";
+      return "Pending owner approval for up to 30 minutes. Choose Review and install in chat, then Approve and install. Also available under Plugins. Adding a plugin applies to all bots by default.";
     },
   };
   return {

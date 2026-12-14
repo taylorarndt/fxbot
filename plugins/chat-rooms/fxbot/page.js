@@ -1057,6 +1057,10 @@ function RoomScreen({ params }) {
 			(0, react_jsx_runtime.jsxs)("div", {
 				className: "mx-auto w-full max-w-3xl px-4 pb-[max(1rem,env(safe-area-inset-bottom))]",
 				children: [
+					room && _fxbot_app.ui.PluginRequests && (0, react_jsx_runtime.jsx)(_fxbot_app.ui.PluginRequests, {
+						profiles: members,
+						refresh: state.messages.at(-1)?.id ?? 0
+					}),
 					_fxbot_app.Slot && room && (0, react_jsx_runtime.jsx)("div", {
 						className: "grid gap-2 pb-2 empty:hidden",
 						children: (0, react_jsx_runtime.jsx)(_fxbot_app.Slot, {
