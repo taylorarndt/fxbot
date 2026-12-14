@@ -3,7 +3,6 @@ import type { Plugin, PluginRequest, Profile } from "@fxbot/sdk/client";
 import { Button } from "@/components/ui/button";
 import { client } from "./client.ts";
 import { EntryDialog } from "./mcp-add.tsx";
-import { follow } from "./nav.ts";
 import { PluginDialog } from "./packages.tsx";
 import { loadPlugins } from "./plugins.tsx";
 import { SkillDialog } from "./skills.tsx";
@@ -51,6 +50,11 @@ export function PluginRequests({ profiles, refresh, onAdded }: {
     }, Math.max(0, expiry - Date.now()));
     return () => clearTimeout(timer);
   }, [requests]);
+  useEffect(() => {
+    if (!notice) return;
+    const timer = setTimeout(() => announce(""), 5000);
+    return () => clearTimeout(timer);
+  }, [notice]);
   const review = requests.find(r => r.id === selected);
   function forget(id: string) {
     generation.current++;
@@ -80,7 +84,7 @@ export function PluginRequests({ profiles, refresh, onAdded }: {
   return (
     <>
       <div aria-live="polite" className={chat ? "grid max-h-[32dvh] gap-2 overflow-y-auto empty:hidden" : "grid gap-2 empty:hidden"}>
-        {notice && <p className="text-sm">{notice} {chat && <a className="underline" href="/plugins" onClick={follow}>Open Plugins</a>}</p>}
+        {notice && <p className="text-sm">{notice}</p>}
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
         {requests.map(request => {
           const { id, bot, card } = request;
