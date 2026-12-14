@@ -182,7 +182,7 @@ export function SkillDialog({ card, request, onAdded, onClose }: { request?: str
           <div className="border-t pt-3">
             <Button onClick={add} disabled={busy}>
               {busy && <LoaderCircleIcon className="animate-spin" />}
-              Add {page.name}
+              {request ? "Approve and install" : "Add"} {page.name}
             </Button>
           </div>
         )}

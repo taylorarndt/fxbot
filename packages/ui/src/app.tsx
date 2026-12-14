@@ -50,6 +50,7 @@ import { BesideHost, BesidePanel, useBeside } from "./beside.tsx";
 import { BotPanel, kindOf, usePanel } from "./bot-panel.tsx";
 import { SidebarGutter, sidebarWidth, useWidth } from "./resize.tsx";
 import { BotMemories } from "./memories.tsx";
+import { PluginRequests } from "./plugin-requests.tsx";
 import { PluginsPage, BotPlugins } from "./plugins-page.tsx";
 import { LibraryPage } from "./library.tsx";
 import { Reply } from "./steps.tsx";
@@ -1033,6 +1034,7 @@ function Chat({ id, past, profiles, onChange, onShown }: { id: string; past?: st
                 the bot again, so a chat a plugin started is followed. */}
             {profile && (
               <div className="mx-auto grid w-full max-w-3xl gap-2 px-4 pb-2 empty:hidden">
+                {!past && <PluginRequests profiles={[profile]} refresh={finished} />}
                 <Place pick={(places) => places.chat} props={{ bot: profile, reload: reread }} />
               </div>
             )}
